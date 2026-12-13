@@ -17,6 +17,10 @@ Wayland and X11 on Linux.
 If you distribute a binary, test it on the oldest systems you plan to support.
 GPUI doesn't document a minimum distribution, kernel, or glibc version.
 
+The same Wayland and X11 backends build on FreeBSD. CI builds `gpui_platform`
+and opens a window with each backend on FreeBSD 15.1 once a day, not on every
+pull request.
+
 ## System dependencies {#system-dependencies}
 
 Run the commands for your distribution to install native build tools,
@@ -44,6 +48,12 @@ sudo dnf install gcc pkgconf-pkg-config fontconfig-devel \
 ```sh
 sudo pacman -Syu --needed gcc pkgconf fontconfig \
   wayland libxkbcommon libxcb libxkbcommon-x11 vulkan-icd-loader
+```
+
+### FreeBSD (pkg) {#pkg}
+
+```sh
+sudo pkg install pkgconf fontconfig wayland libxkbcommon libX11 vulkan-loader
 ```
 
 ## `gpui_platform` features {#gpui-platform-features}
